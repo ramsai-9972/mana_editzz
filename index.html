@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+  }
+}
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>@mana__editzz — Cinematic Video Editing &amp; Animated Videos Studio</title>
@@ -21,6 +31,9 @@
       }
     };
   </script>
+  
+<div id="three-stage"></div>
+
   <style>
     :root {
       --bg: #0a0a0a;
@@ -274,6 +287,20 @@ input,textarea,select{background:#F5F8FB!important;color:#12344D!important;borde
 #portfolioGrid{perspective:1200px;gap:32px}
 #portfolioGrid .spotlight-card{opacity:1;border:2px solid #12344D!important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s;
  box-shadow:3px 3px 0 #12344D,6px 6px 0 #12344D,9px 9px 0 #12344D,12px 12px 0 #87CEEB!important}
+
+#three-stage {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+#three-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 </style>
 <style>
 #hero,#services,#products{background:#87CEEB!important;border-image:linear-gradient(#87CEEB,#87CEEB) fill 0 / / 0 100vw}
@@ -1520,5 +1547,8 @@ const g=document.getElementById('portfolioGrid'),cards=()=>g.querySelectorAll('a
 new MutationObserver(cards).observe(g,{childList:true});cards();
 })();
 </script>
+  
+<script type="module" src="./js/three-effects.js"></script>
+
 </body>
 </html>
